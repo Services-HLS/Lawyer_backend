@@ -43,20 +43,13 @@ const getContent = async (req, res) => {
         }
 
         // action === 'list' or no action specified
-        const { status, mode } = req.query;
+        const { status } = req.query;
         let data;
         
-        let fields = ['*'];
-        if (mode === 'summary') {
-            fields = ['id', 'title', 'slug', 'description', 'status', 'publish_date', 'category', 'updated_at', 'author', 'featured_image', 'cover_image'];
-            if (type === 'topic') fields.push('icon', 'article_count');
-            if (type === 'podcast') fields.push('episode_number', 'duration');
-        }
-
         if (status === 'all') {
-            data = await model.findAllWithStatus(fields);
+            data = await model.findAllWithStatus();
         } else {
-            data = await model.findAll(status || 'published', fields);
+            data = await model.findAll(status || 'published');
         }
         
         return res.json(data);
