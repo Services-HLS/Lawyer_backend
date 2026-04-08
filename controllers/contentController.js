@@ -86,7 +86,13 @@ const createContent = async (req, res) => {
 
     } catch (error) {
         console.error('Error in createContent:', error);
-        res.status(500).json({ error: error.toString() });
+        const errorStr = error.toString();
+        if (errorStr.includes('Duplicate entry')) {
+            return res.status(400).json({ 
+                error: "Duplicate entry found. A content with this slug already exists. Please use a unique title or slug." 
+            });
+        }
+        res.status(500).json({ error: errorStr });
     }
 };
 
