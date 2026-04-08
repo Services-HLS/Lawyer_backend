@@ -5,17 +5,19 @@ class BaseModel {
         this.tableName = tableName;
     }
 
-    async findAll(status = 'published') {
+    async findAll(status = 'published', fields = ['*']) {
+        const selectFields = Array.isArray(fields) ? fields.join(', ') : fields;
         const [rows] = await db.query(
-            `SELECT * FROM ${this.tableName} WHERE status = ? ORDER BY created_at DESC`,
+            `SELECT ${selectFields} FROM ${this.tableName} WHERE status = ? ORDER BY created_at DESC`,
             [status]
         );
         return rows;
     }
 
-    async findAllWithStatus() {
+    async findAllWithStatus(fields = ['*']) {
+        const selectFields = Array.isArray(fields) ? fields.join(', ') : fields;
         const [rows] = await db.query(
-            `SELECT * FROM ${this.tableName} ORDER BY created_at DESC`
+            `SELECT ${selectFields} FROM ${this.tableName} ORDER BY created_at DESC`
         );
         return rows;
     }
