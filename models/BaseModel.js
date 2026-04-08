@@ -91,7 +91,7 @@ class BaseModel {
             
             if (key === 'tags' && Array.isArray(value)) {
                 transformed[snakeKey] = value.join(', ');
-            } else if (key === 'platformLinks' && typeof value === 'object') {
+            } else if ((key === 'platformLinks' || key === 'galleryImages' || key === 'topicIds') && typeof value === 'object') {
                 transformed[snakeKey] = JSON.stringify(value);
             } else if (key !== 'id' && key !== 'type' && key !== 'createdAt' && key !== 'updatedAt') {
                 transformed[snakeKey] = value;
@@ -108,11 +108,11 @@ class BaseModel {
             
             if (key === 'tags' && value) {
                 transformed[camelKey] = typeof value === 'string' ? value.split(',').map(t => t.trim()) : [];
-            } else if (key === 'platform_links' && value) {
+            } else if ((key === 'platform_links' || key === 'gallery_images' || key === 'topic_ids') && value) {
                 try {
-                    transformed.platformLinks = typeof value === 'string' ? JSON.parse(value) : value;
+                    transformed[this.snakeToCamel(key)] = typeof value === 'string' ? JSON.parse(value) : value;
                 } catch {
-                    transformed.platformLinks = {};
+                    transformed[this.snakeToCamel(key)] = value;
                 }
             } else if (key === 'featured_image') {
                 transformed.featuredImage = value;
