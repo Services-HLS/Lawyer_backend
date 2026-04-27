@@ -40,10 +40,12 @@ app.get('/health', (req, res) => {
 app.use(errorHandler);
 
 // Start server
-app.listen(PORT, async () => {
-    console.log(`Server running on http://localhost:${PORT}`);
+const HOST = '0.0.0.0';
+app.listen(PORT, HOST, async () => {
+    console.log(`Server running on http://${HOST}:${PORT}`);
     console.log(`Environment: ${process.env.NODE_ENV || 'development'}`);
     
+    /* 
     // Log schema for debugging
     const db = require('./config/database');
     try {
@@ -59,4 +61,5 @@ app.listen(PORT, async () => {
     } catch (err) {
         console.error('Could not log schema:', err.message);
     }
+    */
 });
