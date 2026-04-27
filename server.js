@@ -40,8 +40,23 @@ app.get('/health', (req, res) => {
 app.use(errorHandler);
 
 // Start server
-app.listen(PORT, () => {
+app.listen(PORT, async () => {
     console.log(`Server running on http://localhost:${PORT}`);
     console.log(`Environment: ${process.env.NODE_ENV || 'development'}`);
-    console.log(`API endpoint: http://localhost:${PORT}/api/content`);
+    
+    // Log schema for debugging
+    const db = require('./config/database');
+    try {
+        const [tables] = await db.query('SHOW TABLES');
+        console.log('--- DATABASE SCHEMA ---');
+        for (const tableObj of tables) {
+            const tableName = Object.values(tableObj)[0];
+            const [columns] = await db.query(`DESCRIBE ${tableName}`);
+            console.log(`Table: ${tableName}`);
+            columns.forEach(c => console.log(`  - ${c.Field}: ${c.Type}`));
+        }
+        console.log('-----------------------');
+    } catch (err) {
+        console.error('Could not log schema:', err.message);
+    }
 });

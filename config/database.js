@@ -15,4 +15,13 @@ const pool = mysql.createPool({
 
 const promisePool = pool.promise();
 
+// Check connection
+pool.query('SELECT 1', (err) => {
+    if (err) {
+        console.error('Database connection failed:', err.message);
+    } else {
+        console.log('Successfully connected to MySQL database on', process.env.DB_HOST);
+    }
+});
+
 module.exports = promisePool;
